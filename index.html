@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; form-action 'none'; base-uri 'none'">
+  <meta name="description" content="Work through a fictional landing-page quote. Change the hours, hourly rate, and deposit percentage to see how the fee and remaining balance change.">
+  <link rel="canonical" href="https://israeldi.github.io/freelance-quote-preview/">
+  <link rel="stylesheet" href="style.css">
+  <script src="quote.js" defer></script>
+  <title>Freelance quote calculator | Israel Diego</title>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Freelance quote calculator</h1>
+      <p>Start with a fictional landing-page copy project. Change the hours, rate, or deposit to see how the quote changes before tax.</p>
+    </header>
+    <form id="quote-form">
+      <fieldset>
+        <legend>Hours by deliverable</legend>
+        <label for="kickoff">Kickoff and page review</label>
+        <input id="kickoff" name="kickoff" inputmode="decimal" maxlength="7" value="2" aria-describedby="input-rules">
+        <label for="draft">Landing-page copy draft</label>
+        <input id="draft" name="draft" inputmode="decimal" maxlength="7" value="6" aria-describedby="input-rules">
+        <label for="revision">One revision and handoff</label>
+        <input id="revision" name="revision" inputmode="decimal" maxlength="7" value="2" aria-describedby="input-rules">
+      </fieldset>
+      <fieldset>
+        <legend>Rate and payment</legend>
+        <label for="rate">Hourly rate in US dollars</label>
+        <input id="rate" name="rate" inputmode="decimal" maxlength="8" value="90" aria-describedby="input-rules">
+        <label for="deposit">Deposit percentage</label>
+        <input id="deposit" name="deposit" inputmode="decimal" maxlength="6" value="30" aria-describedby="input-rules">
+      </fieldset>
+      <p id="input-rules">Enter up to two decimal places. Deposit must be between 0% and 100%.</p>
+      <div class="actions">
+        <button type="submit">Calculate quote</button>
+        <button type="reset" class="secondary">Restore example</button>
+      </div>
+    </form>
+    <section id="results" aria-labelledby="result-title" aria-live="polite" aria-atomic="true">
+      <h2 id="result-title">Quote</h2>
+      <p id="result-error" hidden></p>
+      <dl id="amounts">
+        <div><dt>Project fee</dt><dd id="fee-result">$900.00</dd></div>
+        <div><dt>Deposit</dt><dd id="deposit-result">$270.00</dd></div>
+        <div><dt>Remaining balance</dt><dd id="balance-result">$630.00</dd></div>
+      </dl>
+    </section>
+    <noscript><p>Enable JavaScript to change the example amounts.</p></noscript>
+    <footer>
+      <p>Calculations happen in your browser. <a href="https://israeldi.github.io/freelance-rate-proposal-calculator/#work-a-fixed-price-quote-in-a-spreadsheet">Read the spreadsheet walkthrough</a>.</p>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Freelance quote calculator
+
+Work through a fictional landing-page copy quote with three deliverables, a shared hourly rate, and a deposit. [Open the calculator](https://israeldi.github.io/freelance-quote-preview/) or [read the source spreadsheet walkthrough](https://israeldi.github.io/freelance-rate-proposal-calculator/#work-a-fixed-price-quote-in-a-spreadsheet).
+
+The calculator runs entirely in the browser. Each line is rounded to cents before adding the fee. The deposit is rounded to cents and the balance is the remainder. The example covers the fee before tax.
+
+Run the arithmetic checks with `node quote.test.js`. GitHub Pages publishes the files from the `main` branch.
