@@ -53,14 +53,24 @@
         <button type="reset" class="secondary">Restore example</button>
       </div>
     </form>
-    <section id="results" aria-labelledby="result-title" aria-live="polite" aria-atomic="true">
+    <section id="results" aria-labelledby="result-title">
       <h2 id="result-title">Quote</h2>
-      <p id="result-error" hidden></p>
-      <dl id="amounts">
-        <div><dt>Project fee</dt><dd id="fee-result">$900.00</dd></div>
-        <div><dt>Deposit</dt><dd id="deposit-result">$270.00</dd></div>
-        <div><dt>Remaining balance</dt><dd id="balance-result">$630.00</dd></div>
-      </dl>
+      <div aria-live="polite" aria-atomic="true">
+        <p id="result-error" hidden></p>
+        <dl id="amounts">
+          <div><dt>Project fee</dt><dd id="fee-result">$900.00</dd></div>
+          <div><dt>Deposit</dt><dd id="deposit-result">$270.00</dd></div>
+          <div><dt>Remaining balance</dt><dd id="balance-result">$630.00</dd></div>
+        </dl>
+      </div>
+      <div id="quote-copy" hidden>
+        <button id="copy-quote" class="secondary" type="button">Copy quote summary</button>
+        <p id="copy-status" role="status"></p>
+        <div id="manual-copy" hidden>
+          <label for="quote-summary">Select and copy the quote summary</label>
+          <textarea id="quote-summary" rows="4" readonly></textarea>
+        </div>
+      </div>
     </section>
     <noscript><p>Enable JavaScript to change the example amounts.</p></noscript>
     <footer>

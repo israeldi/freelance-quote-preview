@@ -68,4 +68,19 @@ dl { margin: 0; }
 dl div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .3rem .8rem; padding: .4rem 0; }
 dl div + div { border-top: 1px solid #d5dad0; }
 dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 750; }
+#quote-copy { margin-top: .8rem; }
+#copy-status:empty { margin: 0; }
+#quote-summary {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  margin-top: .25rem;
+  padding: .45rem;
+  border: 1px solid #718479;
+  border-radius: .25rem;
+  color: inherit;
+  background: #fff;
+  font: inherit;
+  resize: vertical;
+}
 footer { margin: 1.3rem 0; }

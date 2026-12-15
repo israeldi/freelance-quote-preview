@@ -27,15 +27,37 @@ function quote(inputs) {
   return {fee, deposit, balance: fee - deposit};
 }
 
-if (typeof module !== "undefined") module.exports = {quote};
+const usd = new Intl.NumberFormat("en-US", {style: "currency", currency: "USD"});
+
+function quoteSummary({fee, deposit, balance}) {
+  return [
+    "Project quote (USD, before tax)",
+    "Project fee: " + usd.format(fee / 100),
+    "Deposit: " + usd.format(deposit / 100),
+    "Remaining balance: " + usd.format(balance / 100),
+  ].join("\n");
+}
+
+if (typeof module !== "undefined") module.exports = {quote, quoteSummary};
 
 if (typeof document !== "undefined") {
   const form = document.getElementById("quote-form");
   const error = document.getElementById("result-error");
   const amounts = document.getElementById("amounts");
-  const usd = new Intl.NumberFormat("en-US", {style: "currency", currency: "USD"});
+  const copyStatus = document.getElementById("copy-status");
+  const manualCopy = document.getElementById("manual-copy");
+  const summaryField = document.getElementById("quote-summary");
+  let copyRequest = 0;
+
+  function clearCopy() {
+    copyRequest++;
+    copyStatus.textContent = "";
+    manualCopy.hidden = true;
+    summaryField.value = "";
+  }
 
   function showResult() {
+    clearCopy();
     const result = quote(Object.fromEntries(new FormData(form)));
     for (const [name] of fields) {
       const control = form.elements.namedItem(name);
@@ -53,8 +75,28 @@ if (typeof document !== "undefined") {
     for (const key of ["fee", "deposit", "balance"]) {
       document.getElementById(key + "-result").textContent = usd.format(result[key] / 100);
     }
+    return result;
   }
 
+  document.getElementById("quote-copy").hidden = false;
+  document.getElementById("copy-quote").addEventListener("click", async () => {
+    const result = showResult();
+    if (!result) return;
+    const request = copyRequest;
+    const text = quoteSummary(result);
+    try {
+      await navigator.clipboard.writeText(text);
+      if (request === copyRequest) copyStatus.textContent = "Quote summary copied.";
+    } catch {
+      if (request !== copyRequest) return;
+      copyStatus.textContent = "Automatic copy is unavailable in this browser.";
+      summaryField.value = text;
+      manualCopy.hidden = false;
+      summaryField.focus();
+      summaryField.select();
+    }
+  });
+  form.addEventListener("input", clearCopy);
   form.addEventListener("submit", event => {
     event.preventDefault();
     showResult();
