@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Work through a revised freelance quote after a deposit has already been paid. Use the free worksheet to credit the payment against the new project fee.">
+  <title>Revised Freelance Quote After a Deposit | Free Worksheet</title>
+  <link rel="canonical" href="https://israeldi.github.io/freelance-quote-preview/guides/credit-a-paid-deposit/">
+  <link rel="alternate" type="application/atom+xml" title="Revised quote worksheet updates" href="https://github.com/israeldi/freelance-quote-preview/commits/main/guides/credit-a-paid-deposit.atom">
+  <style>
+    :root { font:16px/1.55 system-ui,sans-serif; color:#29342f; background:#f5f4ef; }
+    * { box-sizing:border-box; }
+    body { margin:0; }
+    main { margin:auto; max-width:47rem; padding:1.6rem 1.25rem 3rem; }
+    a { color:#205b49; text-underline-offset:.2em; }
+    a:focus-visible,button:focus-visible,input:focus-visible { outline:3px solid #246987; outline-offset:3px; }
+    h1 { margin:1rem 0 .6rem; font:500 clamp(2.15rem,7.4vw,3.7rem)/1.07 Georgia,serif; }
+    h2 { margin:1.5rem 0 .55rem; font-size:1.15rem; }
+    p { max-width:39rem; }
+    table { width:100%; border-collapse:collapse; font: .93rem/1.4 system-ui,sans-serif; font-variant-numeric:tabular-nums; }
+    caption { text-align:left; font-weight:650; margin-bottom:.3rem; }
+    th,td { text-align:left; padding:.6rem .3rem; border-bottom:1px solid #c2cdc5; }
+    td { text-align:right; }
+    .worksheet { margin:1.5rem 0; padding:1rem; background:#fff; border:1px solid #b7cabe; border-radius:.5rem; }
+    .worksheet h2 { margin:0 0 .65rem; }
+    .inputs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; }
+    label { display:grid; gap:.3rem; font-size:.9rem; }
+    input { width:100%; padding:.48rem; font:1rem system-ui,sans-serif; color:inherit; border:1px solid #647873; border-radius:.25rem; }
+    button { margin-top:.8rem; padding:.58rem .8rem; border:1px solid #205b49; border-radius:.3rem; background:#205b49; color:white; font:650 .9rem system-ui,sans-serif; cursor:pointer; }
+    #outcome { display:block; margin-top:.85rem; font-variant-numeric:tabular-nums; }
+    #outcome[hidden] { display:none; }
+    #outcome strong { display:block; font:500 2.15rem/1.12 Georgia,serif; color:#205b49; }
+    #error:not(:empty) { color:#943b22; margin:.7rem 0 0; }
+    footer { margin-top:1.5rem; padding-top:.8rem; border-top:1px solid #c2cdc5; font-size:.92rem; }
+    @media(max-width:29rem) { .inputs { grid-template-columns:1fr; } }
+  </style>
+  <script type="module" src="credit.mjs"></script>
+</head>
+<body>
+  <main>
+    <a href="../../#quote-form">Freelance quote calculator</a>
+    <h1>Revise a quote after a deposit is paid</h1>
+    <p>The fictional landing-page project starts with a $900 quote and a $270 deposit that has already been paid. The client and freelancer agree on two more hours of revisions at $90 an hour.</p>
+    <table>
+      <caption>Revised quote, in USD before tax</caption>
+      <tbody>
+        <tr><th scope="row">Original project fee</th><td>$900.00</td></tr>
+        <tr><th scope="row">Additional revisions</th><td>+$180.00</td></tr>
+        <tr><th scope="row">Revised project fee</th><td>$1,080.00</td></tr>
+        <tr><th scope="row">Already paid</th><td>−$270.00</td></tr>
+        <tr><th scope="row">Remaining balance</th><td><strong>$810.00</strong></td></tr>
+      </tbody>
+    </table>
+    <section class="worksheet" aria-labelledby="worksheet-title">
+      <h2 id="worksheet-title">Credit a payment against a revised fee</h2>
+      <form id="credit-form" novalidate>
+        <div class="inputs">
+          <label>Revised project fee (USD)<input name="fee" inputmode="decimal" maxlength="14" value="1080.00" required></label>
+          <label>Amount already paid (USD)<input name="paid" inputmode="decimal" maxlength="14" value="270.00" required></label>
+        </div>
+        <button type="submit">Calculate the balance</button>
+        <p id="error" role="alert"></p>
+        <output id="outcome" aria-live="polite"><span id="amount-label">Remaining balance</span><strong id="amount">$810.00</strong></output>
+      </form>
+    </section>
+    <h2>Check the two figures in the quote calculator</h2>
+    <p>Open the <a href="../../#quote-form">original quote calculator</a>. Increase revision hours from two to four and keep the $90 hourly rate. The fee updates to $1,080. A fresh 30% deposit on that revised fee would be $324. To reconcile the original payment in this scenario, use the amount already received, $270, when calculating the remaining balance.</p>
+    <footer><a href="https://github.com/israeldi/freelance-quote-preview/commits/main/guides/credit-a-paid-deposit.atom">Follow worksheet updates in an Atom reader</a></footer>
+  </main>
+</body>
+</html>

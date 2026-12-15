@@ -6,6 +6,8 @@ For your own projects, see the optional paid [Freelance Rate & Proposal Calculat
 
 The calculator runs entirely in the browser. Each line is rounded to cents before adding the fee. The deposit is rounded to cents and the balance is the remainder. Choose **Copy quote summary** to take the current fee, deposit, and remaining balance as plain text in US dollars before tax.
 
+[Work a revised quote with a deposit already paid](https://israeldi.github.io/freelance-quote-preview/guides/credit-a-paid-deposit/). [Follow worksheet updates](https://github.com/israeldi/freelance-quote-preview/commits/main/guides/credit-a-paid-deposit.atom) in an Atom reader.
+
 [Follow calculator updates (Atom)](https://github.com/israeldi/freelance-quote-preview/commits/main.atom) in your feed reader.
 
 Run the arithmetic checks with `node quote.test.js`. GitHub Pages publishes the files from the `main` branch.
