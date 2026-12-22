@@ -68,7 +68,7 @@ if (typeof document !== "undefined") {
     error.hidden = !result.invalid;
     if (result.invalid) {
       const names = result.invalid.map(name => form.elements.namedItem(name).labels[0].textContent);
-      error.textContent = "Check " + names.join(", ") + ". Hours must be 0–1,000 and the rate must be $0–$10,000.";
+      error.textContent = "Check " + names.join(", ") + ". Hours must be 0–1,000, rate $0–$10,000, and deposit 0–100%. Use at most two decimal places.";
       form.elements.namedItem(result.invalid[0]).focus();
       return;
     }
@@ -96,7 +96,12 @@ if (typeof document !== "undefined") {
       summaryField.select();
     }
   });
-  form.addEventListener("input", clearCopy);
+  form.addEventListener("input", () => {
+    clearCopy();
+    amounts.hidden = true;
+    error.hidden = true;
+    copyStatus.textContent = "Inputs changed. Calculate or copy the updated quote.";
+  });
   form.addEventListener("submit", event => {
     event.preventDefault();
     showResult();
